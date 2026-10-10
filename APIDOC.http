@@ -4,7 +4,7 @@
 ###
 GET http://127.0.0.1:8000/doctors/
 Accept: application/json
-
+Authorization: Basic admin:admin@123
 
 #api call for creating doctor details
 ###
@@ -106,9 +106,64 @@ POST http://127.0.0.1:8000/appoinment/
 Content-Type: application/json
 
 {
-    "patient_name": "Manju",
-    "phone": "9876544567",
+    "patient_name": "MAnu",
+    "phone": "927654678",
     "doctor": 4,
     "appointment_date": "2026-10-11",
-    "problem": "Throat pain"
+    "problem": "ear pain"
+}
+
+
+#----------------------------v2----------------------------
+#api call for Register user
+###
+POST  http://127.0.0.1:8000/v2/bookings/signup/
+Content-Type: application/json
+
+{
+    "username" : "user",
+    "email" : "user@gmail.com",
+    "password" : "user123"
+}
+
+#api call for appointment listing
+###
+GET http://127.0.0.1:8000/v2/bookings/appointment/
+Accept: application/json
+Authorization: Basic user:user123
+
+
+#api call for create 
+###
+POST http://127.0.0.1:8000/v2/bookings/appointment/
+Content-Type: application/json
+Authorization: Basic user:user123
+
+{
+    "patient_name": "krishna",
+    "phone": "9272360732",
+    "doctor": 4,
+    "appointment_date": "2026-10-15",
+    "problem": "back pain"
+}
+
+
+#api call for fetching app details
+###
+GET http://127.0.0.1:8000/v2/bookings/appointment/8/
+Accept: application/json
+Authorization: Basic user:user123
+
+#api call for update app
+###
+PUT http://127.0.0.1:8000/v2/bookings/appointment/8/
+Content-Type: application/json
+Authorization: Basic user:user123
+
+{
+    "patient_name": "sumesh",
+    "phone": "9876543210",
+    "doctor": 5,
+    "appointment_date": "2026-10-11",
+    "problem": "headache"
 }

@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from staff.views import DoctorCreateListView
 from staff.views import DoctorRetrieveUpdateDeleteView
 from staff_v2 import views
@@ -23,7 +23,9 @@ from bookings.views import AppointmentListCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
 #doctor routes    
+
     path('doctors/',DoctorCreateListView.as_view()),
     path('doctors/<int:pk>/',DoctorRetrieveUpdateDeleteView.as_view()),
 
@@ -36,5 +38,10 @@ urlpatterns = [
 #appoinment routes
 
    path('appoinment/',AppointmentListCreateView.as_view()),
+
+
+#application route 
+
+   path('v2/bookings/',include('bookings_v2.urls'))
 ]
 
